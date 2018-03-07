@@ -1,1 +1,0 @@
-Manuál pre Raspberry pi
