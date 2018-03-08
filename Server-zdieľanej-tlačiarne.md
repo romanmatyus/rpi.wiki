@@ -106,6 +106,12 @@ Pridať do `/etc/sane.d/saned.conf`
 
 pre nastavenie zdieľania so zariadeniami pristupujúcimi z IP `192.168.1.*`.
 
+## Pridanie skeneru na klientskom systéme
+
+Do `/etc/sane.d/net.conf` pridať IP adresu servera, napr.:
+
+> 192.168.1.116
+
 # Poznámka
 
 K web rozhraniu CUPS sa dá dostať na porte `631`.
