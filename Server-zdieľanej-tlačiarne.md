@@ -61,6 +61,51 @@ sudo cupsctl --remote-any
 sudo /etc/init.d/cups restart
 ```
 
+# Skenovanie po sieti
+
+```
+sudo apt-get install xinetd sane-utils
+```
+
+## Nastavenie behu servera
+
+Upraviť `/etc/default/saned` nech beží ako server. Zmeniť
+
+> RUN=no
+
+na 
+
+> RUN=yes
+
+## Nastavenie zdieľania
+
+
+> cd /etc/xinetd.d
+> touch sane-daemon
+> which saned
+> nano sane-daemon
+
+Vložiť
+
+```
+service sane-port
+            {
+              socket_type = stream
+              server = /usr/sbin/saned
+              protocol = tcp
+              user = saned
+              group = saned
+              wait = no
+              disable = no
+            }
+```
+
+Pridať do `/etc/sane.d/saned.conf`
+
+> 192.168.1.0/24
+
+pre nastavenie zdieľania so zariadeniami pristupujúcimi z IP `192.168.1.*`.
+
 # Poznámka
 
 K web rozhraniu CUPS sa dá dostať na porte `631`.
